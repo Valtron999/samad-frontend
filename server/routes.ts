@@ -60,7 +60,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const artist = await spotifyService.searchArtist("Samad");
       if (artist) {
-        const tracks = await spotifyService.getArtistTopTracks(artist.id);
+        const tracks = await spotifyService.getArtistTopTracks(artist.id!);
         res.json(tracks);
       } else {
         res.json([]);

@@ -122,7 +122,7 @@ export default function Music() {
                   <div className="text-gray-400 flex items-center space-x-1">
                     <Heart className="h-4 w-4" />
                     <span data-testid={`track-likes-${track.id}`}>
-                      {track.likes ? `${(track.likes / 1000).toFixed(1)}K` : "2.3K"}
+                      {"likes" in track && track.likes ? `${(track.likes / 1000).toFixed(1)}K` : "2.3K"}
                     </span>
                   </div>
                 </div>

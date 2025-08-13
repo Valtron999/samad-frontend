@@ -112,14 +112,14 @@ export default function Merch() {
                   <Button
                     onClick={() => handleAddToCart(product)}
                     className="bg-brand-gold text-black px-4 py-2 rounded-lg font-medium hover:bg-yellow-500 transition-colors flex items-center space-x-2"
-                    disabled={product.stock === 0}
+                    disabled={product.stock === 0 || product.stock === null}
                     data-testid={`button-add-to-cart-${product.id}`}
                   >
                     <ShoppingCart className="h-4 w-4" />
-                    <span>{product.stock === 0 ? "Out of Stock" : "Add to Cart"}</span>
+                    <span>{(product.stock === 0 || product.stock === null) ? "Out of Stock" : "Add to Cart"}</span>
                   </Button>
                 </div>
-                {product.stock > 0 && product.stock <= 10 && (
+                {product.stock && product.stock > 0 && product.stock <= 10 && (
                   <p className="text-yellow-500 text-xs mt-2">
                     Only {product.stock} left in stock!
                   </p>
