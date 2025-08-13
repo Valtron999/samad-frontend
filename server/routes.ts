@@ -43,7 +43,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Spotify integration
   app.get("/api/spotify/stats", async (req, res) => {
     try {
-      const stats = await spotifyService.getArtistStats("Samad");
+      const artistId = process.env.SPOTIFY_ARTIST_ID || "0X1sGf1y8XCupQFDUkiPmB";
+      const stats = await spotifyService.getArtistStatsById(artistId);
       await storage.updateSpotifyStats({
         followers: stats.followers,
         monthlyListeners: stats.monthlyListeners,
@@ -58,13 +59,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/spotify/tracks", async (req, res) => {
     try {
-      const artist = await spotifyService.searchArtist("Samad");
-      if (artist) {
-        const tracks = await spotifyService.getArtistTopTracks(artist.id!);
-        res.json(tracks);
-      } else {
-        res.json([]);
-      }
+      const artistId = process.env.SPOTIFY_ARTIST_ID || "0X1sGf1y8XCupQFDUkiPmB";
+      const tracks = await spotifyService.getArtistTopTracks(artistId);
+      res.json(tracks);
     } catch (error) {
       console.error("Error fetching Spotify tracks:", error);
       res.json([]);
